@@ -1,5 +1,5 @@
 # Job Search Platform
-
+This is api project
 A full-stack job seeker platform with React, Spring Boot microservices, Eureka discovery, API Gateway, JWT authentication, OpenAPI docs, and MongoDB.
 
 ## What Is Included
