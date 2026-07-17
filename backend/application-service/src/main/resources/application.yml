@@ -1,0 +1,38 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: application-service
+  graphql:
+    path: /api/applications/graphql
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/job_search_applications
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.resend.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:resend}
+    password: ${SPRING_MAIL_PASSWORD:${RESEND_API_KEY}}
+    properties:
+      mail:
+        smtp:
+          auth: ${SPRING_MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${SPRING_MAIL_SMTP_STARTTLS_ENABLE:true}
+app:
+  resend:
+    api-key: ${RESEND_API_KEY}
+    from-email: ${RESEND_FROM_EMAIL:onboarding@resend.dev}
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

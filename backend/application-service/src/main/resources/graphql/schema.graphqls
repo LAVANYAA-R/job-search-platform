@@ -1,0 +1,62 @@
+enum ApplicationStatus {
+  APPLIED
+  UNDER_REVIEW
+  SHORTLISTED
+  INTERVIEW_SCHEDULED
+  SELECTED
+  REJECTED
+}
+
+type JobApplication {
+  id: ID
+  jobId: String
+  candidateId: String
+  candidateName: String
+  candidateEmail: String
+  resumeUrl: String
+  coverLetter: String
+  recruiterEmail: String
+  status: ApplicationStatus
+  highlightedSkills: [String]
+  matchPercentage: Int
+  rankingScore: Int
+  shortlistingThreshold: Int
+  matchedSkills: [String]
+  missingSkills: [String]
+  jobTitle: String
+  companyName: String
+  remarks: String
+}
+
+type SkillMatchResult {
+  percentage: Int
+  rankingScore: Int
+  matchedSkills: [String]
+  missingSkills: [String]
+}
+
+input JobApplicationInput {
+  jobId: String
+  candidateId: String
+  candidateName: String
+  candidateEmail: String
+  resumeUrl: String
+  coverLetter: String
+  recruiterEmail: String
+  highlightedSkills: [String]
+}
+
+type Query {
+  applicationsByCandidate(candidateId: String!): [JobApplication]
+  applicationsByRecruiter(email: String!): [JobApplication]
+  rankedApplicationsByRecruiter(email: String!): [JobApplication]
+  rankedApplicationsByJob(jobId: String!): [JobApplication]
+  shortlistedApplicationsByRecruiter(email: String!): [JobApplication]
+  applicationsByJob(jobId: String!): [JobApplication]
+  skillMatch(requiredSkills: [String], candidateSkills: [String]): SkillMatchResult
+}
+
+type Mutation {
+  submitApplication(input: JobApplicationInput!): JobApplication
+  updateApplicationStatus(id: ID!, status: ApplicationStatus!): JobApplication
+}

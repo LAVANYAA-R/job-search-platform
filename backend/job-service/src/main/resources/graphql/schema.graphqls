@@ -1,0 +1,37 @@
+type JobListing {
+  id: ID
+  title: String
+  company: String
+  employerId: String
+  domain: String
+  location: String
+  workMode: String
+  employmentType: String
+  description: String
+  recruiterEmail: String
+  requiredSkills: [String]
+  minimumMatchPercentage: Int
+}
+
+input JobListingInput {
+  title: String
+  company: String
+  employerId: String
+  domain: String
+  location: String
+  workMode: String
+  employmentType: String
+  description: String
+  recruiterEmail: String
+  requiredSkills: [String]
+  minimumMatchPercentage: Int
+}
+
+type Query {
+  jobs(q: String, domain: String): [JobListing]
+  job(id: ID!): JobListing
+}
+
+type Mutation {
+  createJob(input: JobListingInput!): JobListing
+}
